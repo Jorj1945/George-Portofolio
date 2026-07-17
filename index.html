@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | George Revaldo Wattimena</title>
+    <style>
+        /* Mengatur Variabel Warna Sesuai Request */
+        :root {
+            --bg-primary: #F9F7F7;
+            --bg-secondary: #DBE2EF;
+            --accent-color: #3F72AF;
+            --text-main: #112D4E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+            padding: 2rem 10%;
+            gap: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .hero-text p {
+            max-width: 600px;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--text-main);
+        }
+
+        .hero-img img {
+            width: 500px;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 5px solid var(--bg-secondary);
+        }
+
+        /* Responsive untuk HP */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 5rem 5%;
+            }
+            .hero-img img {
+                width: 200px;
+                height: 270px;
+            }
+        }
+        /* --- SKILLS SECTION --- */
+        .skills-section {
+            padding: 5rem 10%;
+            background-color: var(--bg-primary);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            flex-wrap: wrap;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            width: 280px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Lingkaran Persentase Interaktif */
+        .circle-progress {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem auto;
+            background: conic-gradient(var(--accent-color) 270deg, var(--bg-secondary) 0deg); /* 270deg = 75% */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circle-progress::before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .circle-value {
+            position: relative;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .skill-card h3 {
+            color: var(--text-main);
+            font-size: 1.3rem;
+        }
+
+
+        /* --- TIMELINE SECTION (PENGALAMAN) --- */
+        .timeline-section {
+            padding: 5rem 10%;
+            background-color: var(--bg-secondary); /* Menggunakan Soft Blue Gray */
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Garis tengah vertikal */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--accent-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        /* Lingkaran penanda di garis */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: white;
+            border: 4px solid var(--accent-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        .right::after { left: -8px; }
+
+        .timeline-content {
+            padding: 1.5rem;
+            background-color: white;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .timeline-content .date {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h3 {
+            color: var(--text-main);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-content h4 {
+            font-weight: 500;
+            color: #555;
+        }
+
+        /* Responsive Timeline untuk HP */
+        @media (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item::after {
+                left: 23px;
+            }
+            .left, .right { left: 0; }
+        }
+        /* --- PROJECTS & PRESTASI SECTION --- */
+        .portfolio-section {
+            padding: 5rem 10%;
+            background-color: var(--bg-primary);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--bg-secondary);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(17, 45, 78, 0.1);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            background-color: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            font-weight: bold;
+            overflow: hidden;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--bg-secondary);
+            color: var(--text-main);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .badge.award {
+            background-color: #FFD700; /* Warna Emas untuk Prestasi */
+            color: #112D4E;
+        }
+
+        .portfolio-info h3 {
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .portfolio-info p {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- FOOTER & KONTAK SECTION --- */
+        footer {
+            background-color: var(--text-main); /* Menggunakan Deep Navy Blue */
+            color: var(--bg-primary);
+            padding: 4rem 10% 2rem 10%;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3, .footer-contact h3 {
+            color: white;
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-contact p {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(219, 226, 239, 0.2);
+            font-size: 0.9rem;
+            color: #A0B4CE;
+        }
+
+        /* Responsive Grid */
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-contact p {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO & PROFIL SECTION -->
+    <section class="hero">
+        <div class="hero-text">
+            <h2>Selamat Datang di Portofolio Saya</h2>
+            <h1>Halo, Saya <span>George Revaldo Wattimena</span></h1>
+            <h2>Junior Web Developer & Graphic Designer</h2>
+            <p>
+                Lulusan SMKS Multi Karya jurusan Rekayasa Perangkat Lunak (Nilai Rata-rata: 83.54). 
+                Memiliki kemampuan dalam membuat website didukung pengalaman meraih Juara 3 Web Project tingkat sekolah. 
+                Saya seorang yang kreatif, inovatif, disiplin, dan jujur.
+            </p>
+            <a href="https://api.whatsapp.com/send?phone=6285362084641" class="btn">Hubungi Saya</a>
+        </div>
+        <div class="hero-img">
+            <img src="1.png" alt="George Revaldo Wattimena">
+        </div>
+    </section>
+    <section class="skills-section">
+        <h2 class="section-title">Keahlian Utama</h2>
+        <div class="skills-container">
+            
+            <div class="skill-card">
+                <div class="circle-progress">
+                    <span class="circle-value">75%</span>
+                </div>
+                <h3>Programmer</h3>
+            </div>
+
+            <div class="skill-card">
+                <div class="circle-progress">
+                    <span class="circle-value">75%</span>
+                </div>
+                <h3>Desain Grafis</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <center>
+            <h2 class="section-title">Pengalaman & Organisasi</h2>
+        </center>
+        <div class="timeline">
+            
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <div class="date">9 Januari – 5 Oktober 2023</div>
+                    <h3>Pengalaman Praktik Kerja</h3>
+                    <h4>Upper Digital Agency</h4>
+                    <p>Melaksanakan praktik kerja lapangan di bidang pengembangan web dan digital agency.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <div class="date">Tahun 2023 – 2024</div>
+                    <h3>Anggota Paskibra</h3>
+                    <h4>SMK Multi Karya</h4>
+                    <p>Aktif berkontribusi dalam kegiatan organisasi paskibra sekolah dan menjaga kedisiplinan diri.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <div class="date">Tahun 2019 – 2021</div>
+                    <h3>Ketua Paskibra</h3>
+                    <h4>SMPN 10 Medan</h4>
+                    <p>Memimpin organisasi paskibra tingkat SMP, mengoordinasi anggota, serta melatih kedisiplinan dan kepemimpinan.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PORTFOLIO & PRESTASI SECTION -->
+    <section class="portfolio-section" id="proyek">
+        <center>
+            <h2 class="section-title">Portofolio</h2>
+        </center>
+        <div class="portfolio-grid">
+            
+            <div class="portfolio-card">
+                <div class="portfolio-img">
+                    <!-- Nanti ganti dengan screenshot aplikasi web kamu -->
+                    <img src="2.png" alt="Web Project Produk Kreatif">
+                </div>
+                <div class="portfolio-info">
+                    <span class="badge">Web Development</span>
+                    <h3>Web Kalkulator,To do list, Dan Jam Digital</h3>
+                    <p>Aplikasi web sederhana yang berisi kalkulator, daftar tugas (to do list), dan jam digital.</p>
+                    <div class="project-links">
+                        <a href="https://jorj1945.github.io/mini-project/index.html" class="btn btn-sm">Lihat Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyek 2: Website Top-Up Game -->
+            <div class="portfolio-card">
+                <div class="portfolio-img">
+                    <img src="portoweb.png" alt="Website Top-Up Game">
+                </div>
+                <div class="portfolio-info">
+                    <span class="badge">Web Development</span>
+                    <h3>Game Top-Up Platform</h3>
+                    <p>Sebuah platform e-commerce yang dirancang untuk melayani pengisian ulang (top-up) mata uang game online secara otomatis, aman, dan responsif. Berfokus pada kemudahan transaksi pengguna dan integrasi sistem yang andal.</p>
+                    <div class="project-links">
+                        <a href="https://georgetopup.infinityfreeapp.com/?i=1" class="btn btn-sm">Lihat Website</a>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- FOOTER & KONTAK -->
+    <footer id="kontak">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>George R. Wattimena</h3>
+                <p style="max-width: 400px; color: #A0B4CE;">
+                    Junior Web Developer dan Graphic Designer yang berdedikasi untuk menciptakan solusi digital kreatif dan fungsional.
+                </p>
+            </div>
+            <div class="footer-contact">
+                <h3>Hubungi Saya</h3>
+                <p>📍 Jl. Karya Budi, Medan Johor, Medan</p>
+                <p>✉️ jorjwatt129@gmail.com</p>
+                <p>📞 +62 853-6208-4641</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 George Revaldo Wattimena. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
